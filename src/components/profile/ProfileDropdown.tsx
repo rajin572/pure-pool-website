@@ -7,6 +7,8 @@ import {
   Pencil,
   Lock,
   Droplet,
+  FileSignature,
+  MessageCircle,
   Globe,
   LogOut,
   MailCheck,
@@ -209,6 +211,36 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           <Droplet className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
           <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
             Pool Settings
+          </span>
+        </Link>
+
+        {/* Contracts */}
+        <Link
+          href="/contracts"
+          onClick={() => {
+            setDropdownOpen(false);
+            onClose?.();
+          }}
+          className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <FileSignature className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
+          <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
+            My Contracts
+          </span>
+        </Link>
+
+        {/* Messages */}
+        <Link
+          href="/messages"
+          onClick={() => {
+            setDropdownOpen(false);
+            onClose?.();
+          }}
+          className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <MessageCircle className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
+          <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
+            Messages
           </span>
         </Link>
 

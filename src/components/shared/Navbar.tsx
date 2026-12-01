@@ -44,7 +44,7 @@ export const LOGGED_IN_NAV_ITEMS: NavItem[] = [
     { id: "2", name: "About Us", route: "/about-us" },
     { id: "3", name: "My Pool", route: "/my-pool" },
     { id: "4", name: "Service History", route: "/service-history" },
-    { id: "5", name: "Billing", route: "/billing" },
+    { id: "5", name: "Billing", route: "/invoices" },
     { id: "6", name: "Quotes", route: "/quotes" },
     { id: "7", name: "Service Request", route: "/service-request" },
 ];
@@ -125,7 +125,7 @@ export const DROPDOWN_MENU_SECTIONS: DropdownMenuSection[] = [
                 id: "billing",
                 label: "Billing & Invoices",
                 description: "Payment methods & statements",
-                route: "/billing",
+                route: "/invoices",
                 icon: CreditCard,
                 iconBg: "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white",
             },

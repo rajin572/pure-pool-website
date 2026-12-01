@@ -63,3 +63,6 @@ export const askAiSupport = (conversationId: string, text: string) =>
 
 export const requestHumanHandoff = (conversationId: string) =>
   post<IConversation>(`/conversations/${conversationId}/handoff`);
+
+/** `GET /conversations`: the signed-in user's own conversations (customers only ever see their own). */
+export const listConversations = (params?: { kind?: string }) => get<IConversation[]>("/conversations", params);

@@ -20,6 +20,8 @@ export interface OnboardingLocationData {
   city: string;
   gateCode?: string;
   accessNotes?: string;
+  /** Set only when the address was picked from the Google suggestions (and not edited after). */
+  coordinates?: { lat: number; lng: number };
 }
 
 export interface OnboardingSpecificationsData {
@@ -112,7 +114,9 @@ export type OnboardingNextStep =
 export interface IApiPool {
   _id: string;
   name?: string;
-  propertyId?: { address?: string; city?: string; postalCode?: string } | string;
+  propertyId?:
+    | { address?: string; city?: string; postalCode?: string; location?: { lat?: number; lng?: number } }
+    | string;
   poolType?: string;
   shape?: string;
   length?: number;
@@ -250,6 +254,7 @@ export const toApiBody = (data: FullOnboardingData, opts: { poolId?: string; sub
       city: data.location.city.trim(),
       postalCode: data.location.postalCode.trim(),
       accessInstructions: packAccess(data.location),
+      ...(data.location.coordinates ? { location: data.location.coordinates } : {}),
     },
     specifications,
     shape: SHAPE[data.shape.shape],
@@ -277,8 +282,10 @@ export const pickWorkingPool = (pools: IApiPool[]) =>
 export const poolToFormData = (pool: IApiPool): FullOnboardingData => {
   const property = typeof pool.propertyId === "object" && pool.propertyId ? pool.propertyId : {};
   const access = unpackAccess(pool.accessInstructions);
+  const { lat, lng } = property.location ?? {};
   return {
     location: {
+      ...(typeof lat === "number" && typeof lng === "number" ? { coordinates: { lat, lng } } : {}),
       poolAddress: property.address ?? "",
       postalCode: property.postalCode ?? "",
       city: property.city ?? "",

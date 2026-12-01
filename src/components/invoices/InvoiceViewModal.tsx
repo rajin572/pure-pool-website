@@ -6,11 +6,13 @@ import { Download, FileText, Clock } from "lucide-react";
 import ReusableModal from "@/components/ui/CustomUi/ReuseableModal";
 import { InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
 import { downloadPdf } from "@/lib/apiFiles";
+import InvoicePayment, { CARD_PAYMENTS_ENABLED } from "./InvoicePayment";
 
 interface InvoiceViewModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   invoice: InvoiceRecord | null;
+  onPaymentSubmitted: () => void;
 }
 
 const money = (n: number, currency = "EUR") => new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(n || 0);
@@ -23,8 +25,9 @@ const EVENT_LABEL: Record<string, string> = {
   VOIDED: "Voided",
 };
 
-export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({ open, onOpenChange, invoice }) => {
+export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({ open, onOpenChange, invoice, onPaymentSubmitted }) => {
   const [downloading, setDownloading] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   if (!invoice) return null;
 
@@ -42,7 +45,14 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({ open, onOpen
   const isOutstanding = invoice.status === "ISSUED";
 
   return (
-    <ReusableModal open={open} onOpenChange={onOpenChange} title={invoice.number} maxWidth="sm:max-w-lg md:max-w-xl">
+    <ReusableModal
+      open={open}
+      onOpenChange={(next) => {
+        if (next || !paying) onOpenChange(next);
+      }}
+      title={invoice.number}
+      maxWidth="sm:max-w-lg md:max-w-xl"
+    >
       <div className="flex flex-col gap-6 text-zinc-900 pb-2">
         <div className="flex items-start justify-between gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
           <div className="flex items-center gap-3">
@@ -130,11 +140,20 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({ open, onOpen
           </div>
         )}
 
-        {isOutstanding && (
-          <p className="text-xs text-zinc-500 bg-zinc-50 border border-zinc-200 rounded-xl p-3">
-            Online card payment isn&apos;t available yet — please contact the office to settle this invoice.
-          </p>
-        )}
+        {isOutstanding &&
+          (CARD_PAYMENTS_ENABLED ? (
+            <InvoicePayment
+              key={invoice._id}
+              invoiceId={invoice._id}
+              amountLabel={money(invoice.total, invoice.currency)}
+              onBusyChange={setPaying}
+              onSubmitted={onPaymentSubmitted}
+            />
+          ) : (
+            <p className="text-xs text-zinc-500 bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+              Online card payment isn&apos;t available yet — please contact the office to settle this invoice.
+            </p>
+          ))}
 
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
           <button

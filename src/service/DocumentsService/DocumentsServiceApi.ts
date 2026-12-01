@@ -9,11 +9,14 @@ export interface DocumentRecord {
   title: string;
   url: string;
   mimeType?: string;
+  poolId?: string;
+  equipmentId?: string;
   createdAt: string;
 }
 
 export interface DocumentsFilterParams {
   kind?: DocumentKind;
+  poolId?: string;
   sort?: "newest" | "oldest" | "name";
   page?: number;
   limit?: number;

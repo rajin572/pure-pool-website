@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Container from "@/components/ui/CustomUi/Container";
@@ -8,8 +8,10 @@ import InvoicesHeader from "./InvoicesHeader";
 import InvoicesToolbar, { InvoiceStatusFilter } from "./InvoicesToolbar";
 import InvoicesTable from "./InvoicesTable";
 import InvoiceViewModal from "./InvoiceViewModal";
-import { getInvoices, InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
+import { getInvoiceDetail, getInvoices, InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
 import { prefersReducedMotion } from "@/lib/gsap-util";
+import { useSocket } from "@/context/socket-context";
+import { toast } from "sonner";
 
 const TAB_PARAM: Record<InvoiceStatusFilter, "paid" | "outstanding" | undefined> = {
   all: undefined,
@@ -33,6 +35,46 @@ export const InvoicesClient: React.FC = () => {
   const [selectedInvoice, setSelectedInvoice] = useState<InvoiceRecord | null>(null);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  /** bumped when an invoice may have changed on the server (payment sent / confirmed) */
+  const [reloadKey, setReloadKey] = useState(0);
+  const reload = useCallback(() => setReloadKey((k) => k + 1), []);
+  const socket = useSocket()?.socket;
+  const selectedId = selectedInvoice?._id;
+
+  // the backend sends an `Invoice` notification when the Stripe webhook confirms (or rejects) a payment
+  useEffect(() => {
+    if (!socket) return;
+    const onNotification = (n: { resourceType?: string }) => {
+      if (n?.resourceType === "Invoice") reload();
+    };
+    socket.on("notification:new", onNotification);
+    socket.on("connect", reload);
+    return () => {
+      socket.off("notification:new", onNotification);
+      socket.off("connect", reload);
+    };
+  }, [socket, reload]);
+
+  // back from a payment method that left the page (Stripe adds ?redirect_status=...)
+  useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get("redirect_status");
+    if (!status) return;
+    if (status === "failed") toast.error("The payment did not go through.");
+    else toast.info("Payment sent. The invoice will show as Paid once the payment is confirmed.");
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
+
+  // keep the open invoice window current (the list may no longer contain it, e.g. on the Outstanding tab)
+  useEffect(() => {
+    if (!reloadKey || !selectedId) return;
+    let cancelled = false;
+    getInvoiceDetail(selectedId).then((res) => {
+      if (!cancelled && res.success) setSelectedInvoice(res.data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey, selectedId]);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -58,7 +100,7 @@ export const InvoicesClient: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [activeTab, sortBy]);
+  }, [activeTab, sortBy, reloadKey]);
 
   const filteredInvoices = (invoices || []).filter((inv) => {
     if (!searchTerm.trim()) return true;
@@ -124,7 +166,7 @@ export const InvoicesClient: React.FC = () => {
         </Container>
       </div>
 
-      <InvoiceViewModal open={isViewModalOpen} onOpenChange={setIsViewModalOpen} invoice={selectedInvoice} />
+      <InvoiceViewModal open={isViewModalOpen} onOpenChange={setIsViewModalOpen} invoice={selectedInvoice} onPaymentSubmitted={reload} />
     </main>
   );
 };

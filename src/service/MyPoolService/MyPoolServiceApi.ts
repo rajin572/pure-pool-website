@@ -46,6 +46,7 @@ export interface IEquipmentItem {
   status: "ACTIVE" | "REPAIR_NEEDED" | "REPLACED" | "REMOVED";
   condition: "GOOD" | "AGEING" | "POOR";
   notes?: string;
+  manualDocumentId?: string;
   warrantyStatus?: "VALID" | "EXPIRED" | "UNKNOWN";
 }
 

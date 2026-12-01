@@ -21,7 +21,7 @@ export interface DeleteAccountModalProps {
 
 /**
  * Asks the office to delete the account (`POST /auth/me/deletion-request`). Nothing is
- * deleted here: the office confirms by email first, so the user stays signed in.
+ * deleted here: the office contacts the customer first, so the user stays signed in.
  */
 export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ open, onOpenChange }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,7 +34,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ open, on
         toast.error(errorMessage(res, "Your request could not be sent."));
         return;
       }
-      toast.success(res.data.message || "Deletion request received. The office will confirm by email.");
+      toast.success("Your deletion request has been submitted. Our office will contact you to confirm.");
       onOpenChange(false);
     } finally {
       setIsSubmitting(false);
@@ -55,8 +55,8 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ open, on
             Delete your account?
           </DialogTitle>
           <DialogDescription className="text-xs sm:text-sm text-slate-500 mt-2 text-center max-w-xs mx-auto leading-relaxed">
-            This sends a deletion request to our office. Nothing is removed yet: we&apos;ll confirm
-            with you by email first.
+            This sends a deletion request to our office. Nothing is removed and you stay signed in:
+            our office will contact you to confirm.
           </DialogDescription>
         </DialogHeader>
 

@@ -54,12 +54,6 @@ const structuredData = {
       "@type": "Brand",
       name: siteConfig.name,
     },
-    offers: {
-      "@type": "Offer",
-      price: "85",
-      priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
-    },
   },
 };
 

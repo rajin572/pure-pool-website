@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { HeroSection, WhatWeDoSection } from "@/components/homepage";
 import { siteConfig } from "@/lib/site-config";
-import { getPublicPlans } from "@/service/HomeService/HomeServiceApi";
+import { getPublicPlans, type IPublicPlan } from "@/service/HomeService/HomeServiceApi";
 
 // Below-the-fold sections are code-split into their own chunks so the initial
 // route bundle (and hydration cost) stays small. Content is still fully
@@ -54,49 +54,41 @@ export const metadata: Metadata = {
 };
 
 // Structured data mirrors the real, visible page content (services, pricing) so it
-// stays honest — no fabricated ratings/reviews or unconfirmed social profiles.
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: siteConfig.name,
-  description: siteConfig.description,
-  url: siteConfig.siteUrl,
-  image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
-  telephone: siteConfig.contact.phone,
-  email: siteConfig.contact.email,
-  areaServed: siteConfig.areaServed,
-  priceRange: "€60 - €340",
-  address: {
-    "@type": "PostalAddress",
-    ...siteConfig.contact.address,
-  },
-  makesOffer: [
-    {
-      "@type": "Offer",
-      name: "Essential Maintenance Plan",
-      price: "60",
-      priceCurrency: "EUR",
-      description: "Fortnightly visits for smaller residential pools.",
+// stays honest: no fabricated ratings/reviews, and offers come from GET /public/plans (annual prices).
+const buildStructuredData = (plans: IPublicPlan[] | null) => {
+  const prices = (plans ?? []).map((p) => p.annualPrice);
+  return {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: siteConfig.name,
+    description: siteConfig.description,
+    url: siteConfig.siteUrl,
+    image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+    telephone: siteConfig.contact.phone,
+    email: siteConfig.contact.email,
+    areaServed: siteConfig.areaServed,
+    ...(prices.length ? { priceRange: `€${Math.min(...prices)} - €${Math.max(...prices)} per year` } : {}),
+    address: {
+      "@type": "PostalAddress",
+      ...siteConfig.contact.address,
     },
-    {
-      "@type": "Offer",
-      name: "Premium Maintenance Plan",
-      price: "85",
-      priceCurrency: "EUR",
-      description: "Weekly visits and priority response.",
-    },
-    {
-      "@type": "Offer",
-      name: "Commercial Maintenance Plan",
-      price: "340",
-      priceCurrency: "EUR",
-      description: "Hotels, communities and public pools with regulatory requirements.",
-    },
-  ],
+    ...(plans?.length
+      ? {
+          makesOffer: plans.map((p) => ({
+            "@type": "Offer",
+            name: `${p.name} Maintenance Plan`,
+            price: String(p.annualPrice),
+            priceCurrency: p.currency || "EUR",
+            ...(p.description ? { description: p.description } : {}),
+          })),
+        }
+      : {}),
+  };
 };
 
 export default async function HomePage() {
   const plans = await getPublicPlans();
+  const structuredData = buildStructuredData(plans);
 
   return (
     <div className="w-full flex flex-col">
@@ -121,7 +113,7 @@ export default async function HomePage() {
       <MaintenancePlansSection plans={plans} />
 
       {/* 6. Questions (FAQ) Section */}
-      <QuestionsSection />
+      <QuestionsSection plans={plans} />
 
       {/* 7. Customer Testimonials Section */}
       <CustomerTestimonialsSection />

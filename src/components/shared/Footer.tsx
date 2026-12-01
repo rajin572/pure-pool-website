@@ -12,14 +12,17 @@ import Container from "../ui/CustomUi/Container";
 const ACCOUNT_LINKS = [
     { label: "My pool specifications", href: "/my-pool-specifications" },
     { label: "Service history & visits", href: "/service-history" },
-    { label: "Invoices & payment", href: "/billing" },
+    { label: "Invoices & payment", href: "/invoices" },
+    { label: "My contracts", href: "/contracts" },
     { label: "Contracts & renewals", href: "/contracts-renewals" },
     { label: "Equipment manuals & warranties", href: "/equipment-manuals-warranties" },
     { label: "Documents", href: "/documents" },
+    { label: "Messages", href: "/messages" },
 ] as const;
 
 const SUPPORT_LINKS = [
     { label: "Help center", href: "/help-center" },
+    { label: "Contact us", href: "/contact" },
     { label: "Terms of Service", href: "/terms-of-service" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Water safety standards (RD 742/2013)", href: "/water-safety-standards" },

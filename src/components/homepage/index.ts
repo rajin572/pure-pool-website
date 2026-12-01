@@ -7,5 +7,4 @@ export { default as QuestionsSection } from "./QuestionsSection";
 export { default as CustomerTestimonialsSection } from "./CustomerTestimonialsSection";
 export { default as OurWorkSection } from "./OurWorkSection";
 export { default as GetStartedSection } from "./GetStartedSection";
-export { default as QuoteRequestModal } from "./QuoteRequestModal";
 

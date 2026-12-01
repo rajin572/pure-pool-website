@@ -63,8 +63,8 @@ export interface ResetPasswordPayload {
   confirmPassword: string;
 }
 
-/** Backend rule for passwords on register / reset / change: 10–72 characters. */
-export const PASSWORD_MIN = 10;
+/** Backend rule for passwords on register / reset / change: 12–72 characters. */
+export const PASSWORD_MIN = 12;
 export const PASSWORD_MAX = 72;
 
 // ---------- Calls ----------

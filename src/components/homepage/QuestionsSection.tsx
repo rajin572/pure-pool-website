@@ -5,6 +5,7 @@ import Container from "@/components/ui/CustomUi/Container";
 import SectionHeading from "@/components/ui/CustomUi/SectionHeading";
 import Accordion from "@/components/ui/CustomUi/Accordion";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap-util";
+import type { IPublicPlan } from "@/service/HomeService/HomeServiceApi";
 
 interface FAQItem {
   id: string;
@@ -18,7 +19,7 @@ const FAQS: FAQItem[] = [
     id: "cost",
     question: "How much does maintenance cost?",
     answer:
-      "Depends on your pool size and how often you'd like us to visit. Essential starts at €880 a year, Pro at €2,640. Send us a few details and we'll give you an exact price.",
+      "Depends on your pool size and how often you'd like us to visit. Send us a few details and we'll give you an exact price.",
     defaultOpen: true,
   },
   {
@@ -47,7 +48,20 @@ const FAQS: FAQItem[] = [
   },
 ];
 
-export const QuestionsSection: React.FC = () => {
+/** The cost answer quotes the live annual prices from GET /public/plans when they are available. */
+const costAnswer = (base: string, plans?: IPublicPlan[] | null) => {
+  if (!plans?.length) return base;
+  const list = [...plans]
+    .sort((a, b) => a.annualPrice - b.annualPrice)
+    .map(
+      (p) =>
+        `${p.name} at ${new Intl.NumberFormat("en-IE", { style: "currency", currency: p.currency || "EUR", maximumFractionDigits: 0 }).format(p.annualPrice)} a year`,
+    )
+    .join(", ");
+  return `Our plans are priced per year: ${list}. ${base}`;
+};
+
+export const QuestionsSection: React.FC<{ plans?: IPublicPlan[] | null }> = ({ plans }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const faqListRef = useRef<HTMLDivElement>(null);
 
@@ -99,7 +113,7 @@ export const QuestionsSection: React.FC = () => {
                 <Accordion
                   item={{
                     question: faq.question,
-                    answer: faq.answer,
+                    answer: faq.id === "cost" ? costAnswer(faq.answer, plans) : faq.answer,
                   }}
                   variant="bordered"
                   defaultOpen={faq.defaultOpen}

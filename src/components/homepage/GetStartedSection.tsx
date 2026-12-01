@@ -79,7 +79,7 @@ export const GetStartedSection: React.FC<GetStartedSectionProps> = ({
           badgeClassName="tracking-widest"
           title={<>Let&apos;s take a look at your pool</>}
           titleClassName="text-[clamp(2rem,5vw,3.25rem)]"
-          description={<>Send us a few details and we&apos;ll come back with a fixed monthly price. No obligation, and no charge for the first assessment.</>}
+          description={<>Send us a few details and we&apos;ll come back with a fixed annual price. No obligation, and no charge for the first assessment.</>}
           descriptionClassName="text-[clamp(1rem,2vw,1.15rem)] max-w-2xl mx-auto"
           className="gap-3 sm:gap-4"
         >

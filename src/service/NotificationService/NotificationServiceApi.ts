@@ -27,8 +27,8 @@ export interface INotificationList {
   total: number;
 }
 
-export const listNotifications = async (limit = 10): Promise<IApiResult<INotificationList>> => {
-  const res = await request<INotification[]>(`/notifications?page=1&limit=${limit}`);
+export const listNotifications = async (limit = 10, page = 1): Promise<IApiResult<INotificationList>> => {
+  const res = await request<INotification[]>(`/notifications?page=${page}&limit=${limit}`);
   if (!res.success) return res;
   const meta = res.meta as (typeof res.meta & { unread?: number }) | undefined;
   return {

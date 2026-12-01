@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Bell, CheckCheck, Loader2 } from "lucide-react";
 import { errorMessage } from "@/lib/apiRequest";
@@ -14,7 +15,7 @@ import {
 
 const POLL_MS = 60_000;
 
-const timeAgo = (iso: string) => {
+export const timeAgo = (iso: string) => {
   const seconds = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
   const steps: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -196,6 +197,14 @@ const NotificationBell = ({ scrolled }: { scrolled: boolean }) => {
               </ul>
             )}
           </div>
+
+          <Link
+            href="/notifications"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-3 border-t border-slate-100 text-center text-xs font-semibold text-sky-600 hover:text-sky-700"
+          >
+            View all notifications
+          </Link>
         </div>
       )}
     </div>

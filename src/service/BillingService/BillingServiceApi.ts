@@ -1,4 +1,4 @@
-import { get } from "@/lib/apiRequest";
+import { get, post } from "@/lib/apiRequest";
 
 export type TInvoiceKind = "INSTALLATION" | "REPAIR" | "REPAIR_DEPOSIT" | "REPAIR_BALANCE" | "EXTRA" | "RENEWAL" | "MANUAL";
 export type TInvoiceStatus = "ISSUED" | "PAID" | "VOID";
@@ -60,3 +60,6 @@ export interface BillingFilterParams {
 
 export const getInvoices = (params?: BillingFilterParams) => get<InvoiceRecord[]>("/invoices", params);
 export const getInvoiceDetail = (invoiceId: string) => get<InvoiceRecord>(`/invoices/${invoiceId}`);
+/** Starts a card payment of an ISSUED invoice. The invoice itself changes later, on the Stripe webhook. */
+export const createPaymentIntent = (invoiceId: string) =>
+  post<{ clientSecret: string; paymentIntentId: string }>(`/invoices/${invoiceId}/payment-intent`);

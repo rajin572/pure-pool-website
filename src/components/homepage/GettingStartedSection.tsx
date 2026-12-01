@@ -16,7 +16,7 @@ const STEPS: StepItem[] = [
     number: "STEP 01",
     title: "Tell us about your pool",
     description:
-      "Send us the basics — where you are, roughly how big it is, and what you're currently doing about maintenance. We'll come back with a fixed monthly price.",
+      "Send us the basics — where you are, roughly how big it is, and what you're currently doing about maintenance. We'll come back with a fixed annual price.",
   },
   {
     number: "STEP 02",
