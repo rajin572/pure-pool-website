@@ -19,6 +19,10 @@ const dims = (pool: IPoolDetailsData["pool"]) =>
       ? `${pool.volumeM3} m³`
       : "Not recorded";
 
+/** Backend codes (`LINER_VINYL`) as readable text ("Liner vinyl"); an unknown code still shows, never blank. */
+const readable = (code?: string) =>
+  code ? code.replace(/_/g, " ").toLowerCase().replace(/^\w/, (c) => c.toUpperCase()) : "—";
+
 export const MyPoolOverviewTab: React.FC<MyPoolOverviewTabProps> = ({
   details,
   isLoading,
@@ -53,11 +57,11 @@ export const MyPoolOverviewTab: React.FC<MyPoolOverviewTabProps> = ({
 
   const specs = [
     { label: "Pool Address", value: property ? [property.address, property.city].filter(Boolean).join(", ") : "—" },
-    { label: "Pool Type", value: pool.poolType || "—" },
+    { label: "Pool Type", value: readable(pool.poolType) },
     { label: "Water Volume", value: pool.volumeM3 ? `${pool.volumeM3} m³` : "—" },
     { label: "Dimensions", value: dims(pool) },
-    { label: "Water Type", value: pool.waterType || "—" },
-    { label: "Surface Finish", value: pool.surfaceType || "—" },
+    { label: "Water Type", value: readable(pool.waterType) },
+    { label: "Surface Finish", value: readable(pool.surfaceType) },
   ];
 
   return (

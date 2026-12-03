@@ -9,9 +9,22 @@ export interface SpecificationsCardProps {
   control: Control<IPoolSettings>;
 }
 
-const POOL_TYPES = ["Residential", "Commercial"];
-const WATER_TREATMENTS = ["Saltwater", "Chlorine"];
-const SURFACE_FINISHES = ["Tiles", "Liner", "Fiberglass", "Painted concrete"];
+// The form holds the backend codes (`PATCH /pools/:id` rejects anything else with 422); the chips show the design's labels.
+// "Painted concrete" has no backend value of its own, so it is stored as OTHER.
+const POOL_TYPES = [
+  { value: "RESIDENTIAL", label: "Residential" },
+  { value: "COMMERCIAL", label: "Commercial" },
+];
+const WATER_TREATMENTS = [
+  { value: "SALTWATER", label: "Saltwater" },
+  { value: "CHLORINE", label: "Chlorine" },
+];
+const SURFACE_FINISHES = [
+  { value: "TILE", label: "Tiles" },
+  { value: "LINER_VINYL", label: "Liner" },
+  { value: "POLYESTER_FIBREGLASS", label: "Fiberglass" },
+  { value: "OTHER", label: "Painted concrete" },
+];
 
 export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
   control,
@@ -33,7 +46,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
             name="poolType"
             render={({ field }) => (
               <div className="flex items-center gap-2.5 flex-wrap">
-                {POOL_TYPES.map((type) => {
+                {POOL_TYPES.map(({ value: type, label }) => {
                   const isSelected = field.value === type;
                   return (
                     <button
@@ -46,7 +59,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
                           : "bg-white border border-gray-200 text-zinc-900 hover:bg-gray-50"
                       }`}
                     >
-                      {type}
+                      {label}
                     </button>
                   );
                 })}
@@ -107,7 +120,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
             name="waterTreatment"
             render={({ field }) => (
               <div className="flex items-center gap-2.5 flex-wrap">
-                {WATER_TREATMENTS.map((treatment) => {
+                {WATER_TREATMENTS.map(({ value: treatment, label }) => {
                   const isSelected = field.value === treatment;
                   return (
                     <button
@@ -120,7 +133,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
                           : "bg-white border border-gray-200 text-zinc-900 hover:bg-gray-50"
                       }`}
                     >
-                      {treatment}
+                      {label}
                     </button>
                   );
                 })}
@@ -139,7 +152,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
             name="surfaceType"
             render={({ field }) => (
               <div className="flex items-center gap-2.5 flex-wrap">
-                {SURFACE_FINISHES.map((finish) => {
+                {SURFACE_FINISHES.map(({ value: finish, label }) => {
                   const isSelected = field.value === finish;
                   return (
                     <button
@@ -152,7 +165,7 @@ export const SpecificationsCard: React.FC<SpecificationsCardProps> = ({
                           : "bg-white border border-gray-200 text-zinc-900 hover:bg-gray-50"
                       }`}
                     >
-                      {finish}
+                      {label}
                     </button>
                   );
                 })}
