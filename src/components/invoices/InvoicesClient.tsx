@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -140,7 +141,7 @@ export const InvoicesClient: React.FC = () => {
 
             <div className="w-full">
               {!invoices ? (
-                <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs py-16 text-center text-sm text-zinc-500">Loading your invoices...</div>
+                <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs py-16 flex justify-center"><SpinLoader /></div>
               ) : loadError ? (
                 <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs py-16 text-center text-sm text-red-600">{loadError}</div>
               ) : filteredInvoices.length === 0 ? (

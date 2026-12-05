@@ -37,6 +37,8 @@ export interface ServiceRequestRecord {
   attachments: string[];
   customerStatus: TRequestCustomerStatus;
   visitId?: IRequestVisitRef | string | null;
+  /** technician assigned to the request, populated with the name */
+  technicianId?: { _id: string; name: string } | string | null;
   cancelReason?: string | null;
   createdAt: string;
   updatedAt: string;

@@ -56,19 +56,21 @@ export const Step2Specifications: React.FC<Step2SpecificationsProps> = ({
   const surfaceFinish = useWatch({ control: form.control, name: "surfaceFinish" });
 
   const onSubmit = (data: OnboardingSpecificationsData) => {
-    // Everything here is optional, but what is typed must be a positive number.
+    // Volume and the three dimensions are required (owner, 2026-12-05) and must be positive numbers.
     let valid = true;
-    const need = (name: "approximateVolume" | "lengthMeters" | "widthMeters" | "depthMeters", ok: boolean, message: string) => {
-      if (!ok) {
-        form.setError(name, { type: "validate", message });
+    const need = (name: "approximateVolume" | "lengthMeters" | "widthMeters" | "depthMeters", value: string | undefined, ok: boolean, unit: string) => {
+      if (!value?.trim()) {
+        form.setError(name, { type: "required", message: "Required" });
+        valid = false;
+      } else if (!ok) {
+        form.setError(name, { type: "validate", message: `Enter ${unit} as a number` });
         valid = false;
       }
     };
-    const typed = (v?: string) => !!v?.trim();
-    need("approximateVolume", !typed(data.approximateVolume) || !!parseLitres(data.approximateVolume), "Enter litres as a number");
-    need("lengthMeters", !typed(data.lengthMeters) || !!parseMeasure(data.lengthMeters), "Enter metres as a number");
-    need("widthMeters", !typed(data.widthMeters) || !!parseMeasure(data.widthMeters), "Enter metres as a number");
-    need("depthMeters", !typed(data.depthMeters) || !!parseMeasure(data.depthMeters), "Enter metres as a number");
+    need("approximateVolume", data.approximateVolume, !!parseLitres(data.approximateVolume), "litres");
+    need("lengthMeters", data.lengthMeters, !!parseMeasure(data.lengthMeters), "metres");
+    need("widthMeters", data.widthMeters, !!parseMeasure(data.widthMeters), "metres");
+    need("depthMeters", data.depthMeters, !!parseMeasure(data.depthMeters), "metres");
     if (valid) onNext(data);
   };
 

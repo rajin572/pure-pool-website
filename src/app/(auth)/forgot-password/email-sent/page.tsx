@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ForgotEmailSentClient from "@/components/auth/ForgotEmailSentClient";
@@ -13,7 +14,7 @@ function ForgotEmailSentContent() {
 
 export default function ForgotEmailSentPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><SpinLoader /></div>}>
       <ForgotEmailSentContent />
     </Suspense>
   );

@@ -25,6 +25,16 @@ interface ContactFormValues {
   consent: boolean;
 }
 
+/** Topic value (sent to the API) -> label shown in the select. */
+const TOPIC_LABELS: Record<string, string> = {
+  "General Inquiry": "General Inquiry",
+  "Service & Maintenance": "Service & Routine Maintenance",
+  "Equipment Issue": "Equipment Breakdown / Repair",
+  "Billing & Invoices": "Billing & Invoices",
+  "Water Chemistry": "Water Testing / Chemical Balance",
+  "New Pool Upgrade": "Pool Upgrade / Heat Pump / Salt System",
+};
+
 export const SendMessageForm: React.FC = () => {
   const me = useSessionUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -127,6 +137,7 @@ export const SendMessageForm: React.FC = () => {
               label="Inquiry Topic"
               placeholder="Select topic..."
               triggerClassName="h-12 bg-zinc-50 border-zinc-200 focus:border-sky-500 rounded-xl text-zinc-900"
+              items={TOPIC_LABELS}
             >
               <SelectItem value="General Inquiry">General Inquiry</SelectItem>
               <SelectItem value="Service & Maintenance">Service & Routine Maintenance</SelectItem>
@@ -162,10 +173,10 @@ export const SendMessageForm: React.FC = () => {
             <ReusableGradientButton
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-auto px-8 h-12 text-sm sm:text-base font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              leftIcon={<Send className="w-4 h-4" />}
+              className="w-full sm:w-auto px-8 h-12 text-sm sm:text-base font-bold gap-2 cursor-pointer shadow-xs"
             >
-              <Send className="w-4 h-4" />
-              <span>{isSubmitting ? "Sending message..." : "Send message"}</span>
+              {isSubmitting ? "Sending message..." : "Send message"}
             </ReusableGradientButton>
           </div>
         </ReuseableForm>

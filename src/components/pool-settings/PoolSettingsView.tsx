@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -116,7 +117,7 @@ export const PoolSettingsView: React.FC = () => {
     return (
       <div className="bg-[#FAFBFD] min-h-screen relative">
         <div className="w-full bg-[#041D37] h-20 sm:h-24 shadow-sm" />
-        <Container className="py-10 text-center text-sm text-gray-500">Loading pool settings...</Container>
+        <Container className="py-10 flex justify-center"><SpinLoader /></Container>
       </div>
     );
   }

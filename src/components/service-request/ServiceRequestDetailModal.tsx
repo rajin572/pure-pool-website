@@ -21,6 +21,8 @@ interface Props {
 }
 
 const nameOf = (v: { name: string } | string | null | undefined) => (v && typeof v === "object" ? v.name : v || "—");
+/** Name of a populated person, never a bare id. */
+const personName = (v: { name: string } | string | null | undefined) => (v && typeof v === "object" ? v.name : undefined);
 
 export default function ServiceRequestDetailModal({ requestId, open, onOpenChange, onCancelled }: Props) {
   const [request, setRequest] = useState<ServiceRequestRecord | null>(null);
@@ -103,10 +105,13 @@ export default function ServiceRequestDetailModal({ requestId, open, onOpenChang
                 <div className="font-medium text-gray-900">{new Date(request.visitId.scheduledAt).toLocaleString()}</div>
               </div>
             )}
-            {typeof request.visitId === "object" && request.visitId?.technicianId && (
+            {request.visitId && typeof request.visitId === "object" && request.visitId?.technicianId && (
               <div>
                 <div className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Technician</div>
-                <div className="font-medium text-gray-900">{nameOf(request.visitId.technicianId)}</div>
+                <div className="font-medium text-gray-900">
+                  {/* the request carries the technician's name; the visit only its id */}
+                  {personName(request.technicianId) ?? personName(request.visitId.technicianId) ?? "Assigned"}
+                </div>
               </div>
             )}
             {request.cancelReason && (

@@ -42,6 +42,8 @@ export interface QuoteRecord {
   photos: string[];
   acceptedAt?: string;
   declinedAt?: string;
+  cancelledAt?: string;
+  cancelReason?: string;
   declineReason?: string;
   declineNote?: string;
   signatureRequired: boolean;

@@ -1,3 +1,4 @@
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -36,7 +37,7 @@ export default async function OnboardingPage() {
       );
     case "wizard":
       return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading Pool Setup...</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><SpinLoader /></div>}>
           <OnboardingClient initialData={state.data} initialStep={state.step} initialPoolId={state.poolId} />
         </Suspense>
       );

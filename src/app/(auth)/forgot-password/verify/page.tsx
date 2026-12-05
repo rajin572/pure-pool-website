@@ -1,3 +1,4 @@
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import ForgotVerifyClient from "@/components/auth/ForgotVerifyClient";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ForgotVerifyPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><SpinLoader /></div>}>
       <ForgotVerifyClient />
     </Suspense>
   );

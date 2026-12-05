@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import gsap from "gsap";
@@ -86,7 +87,7 @@ export const QuotesClient: React.FC = () => {
 
             <div className="w-full">
               {!quotes ? (
-                <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">Loading your quotes...</div>
+                <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 flex justify-center"><SpinLoader /></div>
               ) : loadError ? (
                 <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-red-600">{loadError}</div>
               ) : filteredQuotes.length === 0 ? (

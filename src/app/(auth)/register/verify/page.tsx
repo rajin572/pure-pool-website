@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import AuthLeftPanel from "@/components/auth/AuthLeftPanel";
@@ -68,7 +69,7 @@ function RegisterVerifyContent() {
 
 export default function RegisterVerifyPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><SpinLoader /></div>}>
       <RegisterVerifyContent />
     </Suspense>
   );

@@ -25,6 +25,7 @@ import {
 import { errorMessage } from "@/lib/apiRequest";
 import { useSessionUser } from "@/lib/useSessionUser";
 import { useSocket } from "@/context/socket-context";
+import MessageAttachments, { messageText } from "@/components/messages/MessageAttachments";
 
 const STORAGE_KEY = "pp_ai_conversation_id";
 
@@ -41,6 +42,14 @@ interface ChatBotWindowProps {
 }
 
 const senderIdOf = (senderId: IMessage["senderId"]) => (senderId && typeof senderId === "object" ? senderId._id : senderId);
+
+
+/** Adds messages that are not in the list yet: the sender gets its own message twice (send response + socket echo). */
+const appendNew = (prev: IMessage[], ...items: (IMessage | undefined)[]) => {
+  const known = new Set(prev.map((m) => m._id));
+  const fresh = items.filter((m): m is IMessage => !!m && !known.has(m._id) && !!known.add(m._id));
+  return fresh.length ? [...prev, ...fresh] : prev;
+};
 
 export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose }) => {
   const me = useSessionUser();
@@ -91,7 +100,7 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
     socket.emit("conversation:join", conversation._id);
     const onNew = (payload: { conversationId: string; message: IMessage }) => {
       if (payload.conversationId !== conversation._id) return;
-      setMessages((prev) => [...prev, payload.message]);
+      setMessages((prev) => appendNew(prev, payload.message));
       markConversationRead(conversation._id);
     };
     socket.on("message:new", onNew);
@@ -111,7 +120,7 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
       setConversation(res.data);
       if (thenSendText) {
         const sendRes = await sendMessage(conversation._id, thenSendText);
-        if (sendRes.success) setMessages((prev) => [...prev, sendRes.data]);
+        if (sendRes.success) setMessages((prev) => appendNew(prev, sendRes.data));
       }
       setIsTyping(false);
     } else {
@@ -138,7 +147,7 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
       const res = await askAiSupport(conversation._id, text.trim());
       if (res.success) {
         setIsTyping(false);
-        setMessages((prev) => [...prev, res.data.userMessage, res.data.reply]);
+        setMessages((prev) => appendNew(prev, res.data.userMessage, res.data.reply));
       } else if (errorMessage(res).toLowerCase().includes("not configured")) {
         await handleHandoff(text.trim());
       } else {
@@ -148,7 +157,7 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
     } else {
       const res = await sendMessage(conversation._id, text.trim());
       setIsTyping(false);
-      if (res.success) setMessages((prev) => [...prev, res.data]);
+      if (res.success) setMessages((prev) => appendNew(prev, res.data));
       else setLoadError(errorMessage(res));
     }
   };
@@ -266,7 +275,8 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
                         : "bg-white text-zinc-800 rounded-tl-xs border border-zinc-200 shadow-2xs"
                         }`}
                     >
-                      {msg.text}
+                      <MessageAttachments attachments={msg.attachments} />
+                      {messageText(msg.text, msg.attachments)}
                     </div>
                   </div>
                 </div>

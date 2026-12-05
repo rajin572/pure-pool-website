@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/CustomUi/Container";
@@ -55,7 +56,7 @@ export const ContractsClient: React.FC = () => {
             </div>
 
             {!contracts ? (
-              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">Loading your contracts...</div>
+              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 flex justify-center"><SpinLoader /></div>
             ) : loadError ? (
               <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-red-600">{loadError}</div>
             ) : contracts.length === 0 ? (

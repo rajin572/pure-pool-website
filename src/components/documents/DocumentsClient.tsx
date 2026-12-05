@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useMemo, useState } from "react";
 import Container from "@/components/ui/CustomUi/Container";
 import { getDocuments, type DocumentRecord } from "@/service/DocumentsService/DocumentsServiceApi";
@@ -65,9 +66,7 @@ export const DocumentsClient: React.FC = () => {
 
             <div className="w-full flex flex-col gap-3">
               {!documents ? (
-                <div className="w-full py-16 bg-white rounded-2xl border border-gray-200 text-center text-sm text-zinc-500">
-                  Loading your documents...
-                </div>
+                <div className="w-full py-16 bg-white rounded-2xl border border-gray-200 flex justify-center"><SpinLoader /></div>
               ) : loadError ? (
                 <div className="w-full py-16 bg-white rounded-2xl border border-gray-200 text-center text-sm text-red-600">
                   {loadError}

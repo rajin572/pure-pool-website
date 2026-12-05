@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState, useRef } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import gsap from "gsap";
@@ -92,7 +93,7 @@ export const ServiceHistoryClient: React.FC = () => {
   }
 
   if (!pools) {
-    return <div className="w-full min-h-screen flex items-center justify-center text-sm text-gray-500">Loading your pools...</div>;
+    return <div className="w-full min-h-screen flex items-center justify-center"><SpinLoader /></div>;
   }
 
   return (
@@ -142,7 +143,7 @@ export const ServiceHistoryClient: React.FC = () => {
 
             <div className="w-full">
               {isLoadingVisits ? (
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-xs py-16 text-center text-sm text-gray-500">Loading service visits...</div>
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-xs py-16 flex justify-center"><SpinLoader /></div>
               ) : filteredRows.length === 0 ? (
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-xs py-16 text-center text-sm text-gray-500">No completed visits yet.</div>
               ) : (

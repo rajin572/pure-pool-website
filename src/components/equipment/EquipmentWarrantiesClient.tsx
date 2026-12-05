@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FileText, ShieldCheck } from "lucide-react";
@@ -100,7 +101,7 @@ export const EquipmentWarrantiesClient: React.FC = () => {
             {loadError ? (
               <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-red-600">{loadError}</div>
             ) : !pools ? (
-              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">Loading your equipment...</div>
+              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 flex justify-center"><SpinLoader /></div>
             ) : !hasEquipment ? (
               <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">
                 No equipment has been recorded for your pool yet.

@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useRef, useState } from "react";
 import Container from "@/components/ui/CustomUi/Container";
 import ReusableTable, { Column } from "@/components/ui/CustomUi/ReuseableTable";
@@ -40,7 +41,7 @@ export const MyPoolServiceVisitTab: React.FC<MyPoolServiceVisitTabProps> = ({
   );
 
   if (isLoading || !details) {
-    return <div className="w-full py-24 text-center text-sm text-gray-500 bg-gray-50/50">Loading service visits...</div>;
+    return <div className="w-full py-24 bg-gray-50/50 flex justify-center"><SpinLoader /></div>;
   }
 
   const rows: VisitRow[] = details.visits

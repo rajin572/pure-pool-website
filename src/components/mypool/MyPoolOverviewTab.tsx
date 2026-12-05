@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useRef } from "react";
 import Container from "@/components/ui/CustomUi/Container";
 import UserAvatar from "@/components/profile/UserAvatar";
@@ -49,7 +50,7 @@ export const MyPoolOverviewTab: React.FC<MyPoolOverviewTabProps> = ({
 
   if (isLoading || !details) {
     return (
-      <div className="w-full py-24 text-center text-sm text-gray-500 bg-gray-50/50">Loading pool specifications...</div>
+      <div className="w-full py-24 bg-gray-50/50 flex justify-center"><SpinLoader /></div>
     );
   }
 

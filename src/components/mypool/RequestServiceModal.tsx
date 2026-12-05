@@ -167,7 +167,12 @@ export const RequestServiceModal: React.FC<RequestServiceModalProps> = ({
       <ReuseableForm form={form} onSubmit={handleSubmit} className="flex flex-col gap-6 text-gray-900 pb-2">
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-bold text-gray-900">Select Pool</label>
-          <FormSelect control={form.control} name="poolId" placeholder={pools ? "Select Pool" : "Loading pools..."}>
+          <FormSelect
+            control={form.control}
+            name="poolId"
+            placeholder={pools ? "Select Pool" : "Loading pools..."}
+            items={Object.fromEntries((pools || []).map((p) => [p._id, p.name]))}
+          >
             {(pools || []).map((p) => (
               <SelectItem key={p._id} value={p._id}>
                 {p.name}

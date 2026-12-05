@@ -1,6 +1,8 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useRef } from "react";
+import Link from "next/link";
 import Container from "@/components/ui/CustomUi/Container";
 import ReusableTable, { Column } from "@/components/ui/CustomUi/ReuseableTable";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap-util";
@@ -82,7 +84,7 @@ export const MyPoolEquipmentTab: React.FC<MyPoolEquipmentTabProps> = ({ data, is
   ];
 
   if (isLoading) {
-    return <div className="w-full py-24 text-center text-sm text-gray-500 bg-gray-50/50">Loading equipment...</div>;
+    return <div className="w-full py-24 bg-gray-50/50 flex justify-center"><SpinLoader /></div>;
   }
 
   return (
@@ -93,8 +95,15 @@ export const MyPoolEquipmentTab: React.FC<MyPoolEquipmentTabProps> = ({ data, is
             No equipment recorded for this pool yet.
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
-            <ReusableTable<IEquipmentItem> columns={columns} data={data} scroll={true} />
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-end">
+              <Link href="/equipment-manuals-warranties" className="text-sm font-semibold text-sky-600 hover:text-sky-700">
+                Manuals &amp; warranties →
+              </Link>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+              <ReusableTable<IEquipmentItem> columns={columns} data={data} scroll={true} />
+            </div>
           </div>
         )}
       </Container>

@@ -1,5 +1,7 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import Container from "@/components/ui/CustomUi/Container";
@@ -43,11 +45,30 @@ export const QuoteDetailsView: React.FC<QuoteDetailsViewProps> = ({ quoteId }) =
   }, [quoteId]);
 
   if (loadError) {
-    return <div className="w-full min-h-screen flex items-center justify-center text-sm text-red-600">{loadError}</div>;
+    // A quote the office is re-pricing is hidden from the customer, so the API answers "not found".
+    return (
+      <main className="w-full min-h-screen bg-[#F9FAFB] flex flex-col">
+        <div className="w-full bg-[#041D37] h-20 sm:h-24 shadow-xs" />
+        <div className="w-full flex-1 flex items-center justify-center px-6 py-20">
+          <div className="max-w-md w-full p-8 bg-white rounded-2xl border border-gray-200 shadow-2xs flex flex-col items-center text-center gap-3">
+            <h1 className="text-zinc-900 text-xl font-bold">This quote is not available right now</h1>
+            <p className="text-zinc-600 text-sm sm:text-base font-medium leading-relaxed">
+              {loadError}. If we are updating your quote, we will notify you as soon as the new version is ready.
+            </p>
+            <Link
+              href="/quotes"
+              className="mt-2 px-6 py-3 bg-gradient-to-br from-sky-500 to-blue-600 text-white text-sm font-bold rounded-xl"
+            >
+              Back to quotes
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
   }
 
   if (!quote) {
-    return <div className="w-full min-h-screen flex items-center justify-center text-sm text-gray-500">Loading quote...</div>;
+    return <div className="w-full min-h-screen flex items-center justify-center"><SpinLoader /></div>;
   }
 
   const handleConfirmDecline = async (reason: string, notes?: string) => {
@@ -79,7 +100,7 @@ export const QuoteDetailsView: React.FC<QuoteDetailsViewProps> = ({ quoteId }) =
                 <QuoteBreakdownCard quote={quote} />
                 <QuotePhotosCard photos={quote.photos} />
                 <QuoteTechnicianNotesCard quote={quote} />
-                <QuoteNextStepsCard quote={quote} />
+                {quote.status !== "CANCELLED" && <QuoteNextStepsCard quote={quote} />}
               </div>
 
               <QuoteSummarySidebar quote={quote} onOpenDeclineModal={() => setIsDeclineModalOpen(true)} onRefresh={refresh} />

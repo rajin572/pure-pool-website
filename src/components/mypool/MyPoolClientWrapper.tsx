@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import MyPoolHeroSection from "./MyPoolHeroSection";
@@ -85,7 +86,7 @@ export const MyPoolClientWrapper: React.FC<MyPoolClientWrapperProps> = ({ initia
   }
 
   if (!pools) {
-    return <div className="w-full py-24 text-center text-sm text-gray-500">Loading your pools...</div>;
+    return <div className="w-full py-24 flex justify-center"><SpinLoader /></div>;
   }
 
   if (pools.length === 0) {

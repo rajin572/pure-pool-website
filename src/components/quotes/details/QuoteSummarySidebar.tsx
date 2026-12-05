@@ -88,7 +88,7 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
   return (
     <aside className="w-full lg:w-[400px] flex flex-col gap-6 shrink-0">
       <div className="w-full p-6 bg-white rounded-2xl border border-gray-200 flex flex-col gap-4 shadow-2xs">
-        <div className="text-zinc-600 text-sm sm:text-base font-medium">{quote.status === "SENT" ? "Total to approve" : "Quote total"}</div>
+        <div className="text-zinc-600 text-sm sm:text-base font-medium">{quote.status === "SENT" ? "Total to approve" : quote.status === "CANCELLED" ? "Quote total (withdrawn)" : "Quote total"}</div>
 
         <div className="text-blue-600 text-3xl sm:text-4xl font-bold tracking-tight">€{(quote.total ?? 0).toFixed(2)}</div>
 
@@ -105,7 +105,7 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
 
         <div className="w-full h-px bg-gray-200" />
 
-        {quote.validUntil && (
+        {quote.validUntil && quote.status !== "CANCELLED" && (
           <div className="flex items-center gap-2.5 text-zinc-400 text-sm font-medium">
             <Clock className="w-4 h-4 shrink-0 text-zinc-400" />
             <span>
@@ -165,7 +165,18 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
               className="w-full py-4 bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-[0.99] text-white text-base font-bold rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
             >
               <FileText className="w-5 h-5 text-white" />
-              <span>View invoice</span>
+              <span>{quote.kind === "INSTALLATION" ? "View and pay invoice" : "View invoice"}</span>
+            </Link>
+          )}
+
+          {/* Accepted but the contract is not signed yet (the customer closed the page after accepting) */}
+          {quote.status === "ACCEPTED" && quote.kind === "INSTALLATION" && quote.contractId && !quote.invoiceId && (
+            <Link
+              href={`/contracts/${quote.contractId}`}
+              className="w-full py-4 bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-[0.99] text-white text-base font-bold rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
+            >
+              <FileText className="w-5 h-5 text-white" />
+              <span>Sign your contract</span>
             </Link>
           )}
 

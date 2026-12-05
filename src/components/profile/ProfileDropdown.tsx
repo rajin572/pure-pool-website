@@ -7,8 +7,10 @@ import {
   Pencil,
   Lock,
   Droplet,
+  ClipboardList,
   FileSignature,
   MessageCircle,
+  ShieldCheck,
   Globe,
   LogOut,
   MailCheck,
@@ -199,6 +201,24 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           </span>
         </button>
 
+        {/* Left the registration unfinished: resume the pool setup wizard (/onboarding redirects
+            to /my-pool when there is nothing left to fill in). */}
+        {user.accountStatus === "PENDING_REVIEW" && (
+          <Link
+            href="/onboarding"
+            onClick={() => {
+              setDropdownOpen(false);
+              onClose?.();
+            }}
+            className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-left bg-sky-50 hover:bg-sky-100 transition-colors cursor-pointer group"
+          >
+            <ClipboardList className="size-4.5 text-sky-600" />
+            <span className="text-[14px] sm:text-[15px] font-semibold text-sky-700">
+              Complete pool setup
+            </span>
+          </Link>
+        )}
+
         {/* Pool Settings */}
         <Link
           href="/pool-settings"
@@ -226,6 +246,21 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           <FileSignature className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
           <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
             My Contracts
+          </span>
+        </Link>
+
+        {/* Equipment, manuals & warranties */}
+        <Link
+          href="/equipment-manuals-warranties"
+          onClick={() => {
+            setDropdownOpen(false);
+            onClose?.();
+          }}
+          className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <ShieldCheck className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
+          <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
+            Equipment &amp; Warranties
           </span>
         </Link>
 

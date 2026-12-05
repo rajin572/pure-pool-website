@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -40,7 +41,7 @@ export const ContractSignView: React.FC<Props> = ({ contractId }) => {
   }
 
   if (!contract) {
-    return <div className="w-full min-h-screen flex items-center justify-center text-sm text-gray-500">Loading contract...</div>;
+    return <div className="w-full min-h-screen flex items-center justify-center"><SpinLoader /></div>;
   }
 
   const plan = typeof contract.planId === "object" ? contract.planId : null;

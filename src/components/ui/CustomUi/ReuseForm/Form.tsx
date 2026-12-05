@@ -317,7 +317,12 @@ export const FormSelect: FormControlFunc<{
   suffix?: ReactNode;
   triggerClassName?: string;
   disabled?: boolean;
-}> = ({ children, placeholder = "Select an option", prefix, suffix, triggerClassName, disabled, ...props }) => {
+  /**
+   * value -> label of the options. Base UI shows the raw value in the closed select (for example a
+   * pool id) unless it knows the labels; pass this whenever the value is not the text to show.
+   */
+  items?: Record<string, ReactNode>;
+}> = ({ children, placeholder = "Select an option", prefix, suffix, triggerClassName, disabled, items, ...props }) => {
   return (
     <FormBase {...props}>
       {({ onChange, onBlur, ...field }) => (
@@ -327,7 +332,7 @@ export const FormSelect: FormControlFunc<{
               {prefix}
             </div>
           )}
-          <Select {...field} onValueChange={onChange} disabled={disabled}>
+          <Select {...field} onValueChange={onChange} disabled={disabled} items={items}>
             <SelectTrigger
               className={cn(
                 "w-full bg-primary-color! border! border-base-color/30! placeholder:text-base-color/50! focus:border-base-color/70! outline-none! shadow! ring-0! text-base! py-5!",

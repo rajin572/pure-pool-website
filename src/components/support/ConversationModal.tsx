@@ -15,6 +15,7 @@ import {
 import { errorMessage } from "@/lib/apiRequest";
 import { useSessionUser } from "@/lib/useSessionUser";
 import { useSocket } from "@/context/socket-context";
+import MessageAttachments, { messageText } from "@/components/messages/MessageAttachments";
 
 interface Props {
   open: boolean;
@@ -26,6 +27,14 @@ interface Props {
 }
 
 const senderIdOf = (senderId: IMessage["senderId"]) => (senderId && typeof senderId === "object" ? senderId._id : senderId);
+
+
+/** Adds messages that are not in the list yet: the sender gets its own message twice (send response + socket echo). */
+const appendNew = (prev: IMessage[], ...items: (IMessage | undefined)[]) => {
+  const known = new Set(prev.map((m) => m._id));
+  const fresh = items.filter((m): m is IMessage => !!m && !known.has(m._id) && !!known.add(m._id));
+  return fresh.length ? [...prev, ...fresh] : prev;
+};
 
 export default function ConversationModal({ open, onOpenChange, kind, participants, title, subtitle }: Props) {
   const me = useSessionUser();
@@ -68,7 +77,7 @@ export default function ConversationModal({ open, onOpenChange, kind, participan
     socket.emit("conversation:join", conversation._id);
     const onNew = (payload: { conversationId: string; message: IMessage }) => {
       if (payload.conversationId !== conversation._id) return;
-      setMessages((prev) => [...prev, payload.message]);
+      setMessages((prev) => appendNew(prev, payload.message));
       markConversationRead(conversation._id);
     };
     socket.on("message:new", onNew);
@@ -89,7 +98,7 @@ export default function ConversationModal({ open, onOpenChange, kind, participan
     setIsSending(true);
     const res = await sendMessage(conversation._id, text);
     setIsSending(false);
-    if (res.success) setMessages((prev) => [...prev, res.data]);
+    if (res.success) setMessages((prev) => appendNew(prev, res.data));
     else setLoadError(errorMessage(res));
   };
 
@@ -121,7 +130,8 @@ export default function ConversationModal({ open, onOpenChange, kind, participan
                     className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${isOutgoing ? "bg-sky-600 text-white" : "bg-gray-100 text-gray-900"
                       }`}
                   >
-                    {msg.text}
+                    <MessageAttachments attachments={msg.attachments} />
+                    {messageText(msg.text, msg.attachments)}
                   </div>
                 </div>
               );

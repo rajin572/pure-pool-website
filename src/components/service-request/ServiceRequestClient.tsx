@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -137,9 +138,7 @@ export const ServiceRequestClient: React.FC = () => {
 
             <div className="flex flex-col gap-4">
               {!requests ? (
-                <div className="py-16 p-6 rounded-2xl bg-white border border-gray-200 text-center text-sm text-gray-500">
-                  Loading your service requests...
-                </div>
+                <div className="py-16 p-6 rounded-2xl bg-white border border-gray-200 flex justify-center"><SpinLoader /></div>
               ) : loadError ? (
                 <div className="py-16 p-6 rounded-2xl bg-white border border-gray-200 text-center text-sm text-red-600">{loadError}</div>
               ) : filteredRequests.length > 0 ? (

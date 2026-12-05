@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useState, useRef } from "react";
 import Container from "@/components/ui/CustomUi/Container";
 import ParameterGauge from "./ParameterGauge";
@@ -54,7 +55,7 @@ export const MyPoolWaterConditionTab: React.FC<MyPoolWaterConditionTabProps> = (
   );
 
   if (isLoading || !data) {
-    return <div className="w-full py-24 text-center text-sm text-gray-500 bg-gray-50/50">Loading water condition...</div>;
+    return <div className="w-full py-24 bg-gray-50/50 flex justify-center"><SpinLoader /></div>;
   }
 
   const range = data.ranges[activeMetric];

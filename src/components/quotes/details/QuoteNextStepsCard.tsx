@@ -45,8 +45,14 @@ export const QuoteNextStepsCard: React.FC<QuoteNextStepsCardProps> = ({ quote })
           <div className="size-8 bg-sky-50 text-blue-600 rounded-xl flex items-center justify-center">
             <span className="text-base font-bold leading-5">3</span>
           </div>
-          <div className="text-zinc-900 text-base font-semibold leading-6">Work completed</div>
-          <p className="text-zinc-600 text-sm font-medium leading-5">We invoice only after the job is done.</p>
+          <div className="text-zinc-900 text-base font-semibold leading-6">
+            {quote.kind === "INSTALLATION" ? "You pay, we install" : "Work completed"}
+          </div>
+          <p className="text-zinc-600 text-sm font-medium leading-5">
+            {quote.kind === "INSTALLATION"
+              ? "Pay the invoice that follows the signature, then we book your installation visit."
+              : "We invoice only after the job is done."}
+          </p>
         </div>
       </div>
     </div>

@@ -92,7 +92,7 @@ const ReusableGradientButton = (props: ReusableGradientButtonProps) => {
             >
                 <ButtonShine />
                 {leftIcon && <span className="relative z-10 flex items-center shrink-0">{leftIcon}</span>}
-                <span className="relative z-10">{children}</span>
+                <span className="relative z-10 inline-flex items-center justify-center gap-[inherit]">{children}</span>
                 {rightIcon && <span className="relative z-10 flex items-center shrink-0">{rightIcon}</span>}
             </Link>
         );
@@ -120,7 +120,7 @@ const ReusableGradientButton = (props: ReusableGradientButtonProps) => {
         >
             <ButtonShine />
             {leftIcon && <span className="relative z-10 flex items-center shrink-0">{leftIcon}</span>}
-            <span className="relative z-10">{children}</span>
+            <span className="relative z-10 inline-flex items-center justify-center gap-[inherit]">{children}</span>
             {rightIcon && <span className="relative z-10 flex items-center shrink-0">{rightIcon}</span>}
         </button>
     );

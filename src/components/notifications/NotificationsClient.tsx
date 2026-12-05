@@ -1,5 +1,6 @@
 "use client";
 
+import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CheckCheck, Loader2 } from "lucide-react";
@@ -114,7 +115,7 @@ export const NotificationsClient: React.FC = () => {
             {loadError ? (
               <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-red-600">{loadError}</div>
             ) : !items ? (
-              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">Loading your notifications...</div>
+              <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 flex justify-center"><SpinLoader /></div>
             ) : items.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs py-16 text-center text-sm text-gray-500">No notifications yet.</div>
             ) : (
