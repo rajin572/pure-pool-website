@@ -78,7 +78,10 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
       if (storedId) {
         const msgRes = await getMessages(storedId, { limit: 50 });
         if (msgRes.success) {
-          setConversation({ _id: storedId } as IConversation);
+          // The messages call returns the raw chat in `meta.conversation`; keep its `handledBy` so a reload
+          // still routes texts to the AI (or to the office after a handoff) and shows "Talk to a human".
+          const stored = (msgRes.meta as { conversation?: IConversation } | undefined)?.conversation;
+          setConversation(stored?._id ? stored : ({ _id: storedId, handledBy: "AI" } as IConversation));
           setMessages([...msgRes.data].reverse());
           markConversationRead(storedId);
           return;
