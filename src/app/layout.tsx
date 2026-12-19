@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Onest } from "next/font/google";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import { siteConfig } from "@/lib/site-config";
+import { translateGuardScript } from "@/lib/translateGuard";
 import "./globals.css";
 
 const onest = Onest({
@@ -36,6 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${onest.variable} font-['Onest'] h-full antialiased`}
     >
       <body className={`${onest.className} min-h-full flex flex-col bg-background-color! font-['Onest']`}>
+        {/* Keeps the site from crashing when a visitor uses browser translation */}
+        <Script id="translate-guard" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: translateGuardScript }} />
         {children}
         <Toaster position="top-center" richColors closeButton />
       </body>
