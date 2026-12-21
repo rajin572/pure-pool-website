@@ -20,6 +20,12 @@ export interface IQuoteTechnician {
   area?: string;
 }
 
+/** Service terms the quote was sent with (detail only; null on quotes sent before terms existed). */
+export interface IQuoteTerms {
+  version: string;
+  clauses: { title: string; paragraphs: string[] }[];
+}
+
 /** `Quote`, customer projection (no `officeNote`). */
 export interface QuoteRecord {
   _id: string;
@@ -51,6 +57,7 @@ export interface QuoteRecord {
   contractId?: string;
   invoiceId?: string;
   technician?: IQuoteTechnician | null;
+  terms?: IQuoteTerms | null;
   daysLeft: number | null;
   waitingDays: number;
 }
@@ -82,6 +89,10 @@ export interface IRespondResult {
 
 export const respondToQuote = (quoteId: string, accept: boolean, reason?: string, note?: string) =>
   post<IRespondResult>(`/quotes/${quoteId}/respond`, { accept, reason, note });
+
+/** `termsAccepted` is sent only when the quote carries terms. */
+export const acceptQuote = (quoteId: string, termsAccepted?: boolean) =>
+  post<IRespondResult>(`/quotes/${quoteId}/respond`, { accept: true, ...(termsAccepted ? { termsAccepted } : {}) });
 
 export const reopenQuote = (quoteId: string) => post<QuoteRecord>(`/quotes/${quoteId}/reopen`);
 

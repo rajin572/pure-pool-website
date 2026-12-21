@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Clock, Download, HelpCircle, FileText, RotateCcw, ArrowRight } from "lucide-react";
-import { QuoteRecord, respondToQuote, reopenQuote, signRepairQuote } from "@/service/QuotesService/QuotesServiceApi";
+import { QuoteRecord, acceptQuote, reopenQuote, signRepairQuote } from "@/service/QuotesService/QuotesServiceApi";
 import { downloadPdf } from "@/lib/apiFiles";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import QuoteTermsModal from "./QuoteTermsModal";
 
 interface QuoteSummarySidebarProps {
   quote: QuoteRecord;
@@ -18,6 +19,9 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
   const router = useRouter();
   const [downloading, setDownloading] = useState(false);
   const [accepting, setAccepting] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [termsOpen, setTermsOpen] = useState(false);
+  const mustAcceptTerms = !!quote.terms && !termsAccepted;
   const [reopening, setReopening] = useState(false);
   const [signerName, setSignerName] = useState("");
   const [signing, setSigning] = useState(false);
@@ -26,7 +30,7 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
 
   const handleAccept = async () => {
     setAccepting(true);
-    const res = await respondToQuote(quote._id, true);
+    const res = await acceptQuote(quote._id, termsAccepted);
     setAccepting(false);
     if (!res.success) {
       toast.error(res.error.message);
@@ -118,11 +122,30 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
         <div className="w-full flex flex-col gap-3 pt-1">
           {quote.status === "SENT" && (
             <>
+              {quote.terms && (
+                <div className="w-full flex items-start gap-2.5 text-sm sm:text-base text-zinc-600 font-medium">
+                  <input
+                    id="accept-terms"
+                    type="checkbox"
+                    checked={termsAccepted}
+                    onChange={(e) => setTermsAccepted(e.target.checked)}
+                    disabled={accepting}
+                    className="mt-1 size-4 shrink-0 accent-blue-600 cursor-pointer"
+                  />
+                  <span>
+                    <label htmlFor="accept-terms" className="cursor-pointer">I have read and accept the</label>{" "}
+                    <button type="button" onClick={() => setTermsOpen(true)} className="text-blue-600 hover:text-blue-700 font-semibold underline cursor-pointer">
+                      terms and conditions
+                    </button>
+                  </span>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={handleAccept}
-                disabled={accepting}
-                className="w-full py-4 bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-[0.99] text-white text-base font-bold rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                disabled={accepting || mustAcceptTerms}
+                className="w-full py-4 bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-[0.99] text-white text-base font-bold rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {accepting ? "Accepting..." : "Accept quote"}
               </button>
@@ -237,6 +260,8 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
           </div>
         </div>
       )}
+
+      {quote.terms && <QuoteTermsModal terms={quote.terms} open={termsOpen} onOpenChange={setTermsOpen} />}
     </aside>
   );
 };
