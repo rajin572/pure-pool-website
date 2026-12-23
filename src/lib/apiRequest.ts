@@ -36,6 +36,7 @@ export const get = <T>(path: string, params?: Record<string, string | number | b
   request<T>(withQuery(path, params), { method: "GET" });
 export const post = <T>(path: string, body?: unknown) => request<T>(path, withBody("POST", body));
 export const patch = <T>(path: string, body?: unknown) => request<T>(path, withBody("PATCH", body));
+export const put = <T>(path: string, body?: unknown) => request<T>(path, withBody("PUT", body));
 export const del = <T>(path: string) => request<T>(path, { method: "DELETE" });
 
 /** Error text for a failed result, with a fallback for the unexpected. */

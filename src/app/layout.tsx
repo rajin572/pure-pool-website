@@ -35,6 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // globals.css sets smooth scrolling; this tells Next.js so route changes still jump to the top
+      data-scroll-behavior="smooth"
       className={`${onest.variable} font-['Onest'] h-full antialiased`}
     >
       <body className={`${onest.className} min-h-full flex flex-col bg-background-color! font-['Onest']`}>

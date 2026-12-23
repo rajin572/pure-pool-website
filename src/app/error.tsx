@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, RotateCcw, Home, Mail } from "lucide-react";
 import { AllImages } from "../../public/images/AllImages";
+import { siteConfig } from "@/lib/site-config";
 
 export default function Error({
   error,
@@ -23,7 +24,7 @@ export default function Error({
     const body = encodeURIComponent(
       `Hi Pure Pool Support,\n\nI encountered an error on the website.\n\nError Message: ${error.message}\nDigest Code: ${error.digest || "N/A"}\nURL: ${typeof window !== "undefined" ? window.location.href : ""}`
     );
-    window.location.href = `mailto:support@purepool.es?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -118,7 +119,7 @@ export default function Error({
               className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors cursor-pointer group"
             >
               <Mail className="w-4 h-4 text-sky-500 group-hover:scale-110 transition-transform" />
-              <span>support@purepool.es</span>
+              <span>{siteConfig.contact.email}</span>
             </button>
           </div>
         </div>

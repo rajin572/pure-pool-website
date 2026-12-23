@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AllImages } from "@/../public/images/AllImages";
 import { ShieldCheck, Sparkles, Check, Clock, Phone, FileText, Camera } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export type AuthPanelVariant = "register" | "login" | "forgot" | "reset-success";
 
@@ -79,7 +80,7 @@ export const AuthLeftPanel: React.FC<AuthLeftPanelProps> = ({
             {
               icon: <Phone className="w-4 h-4 text-white" />,
               title: "Still stuck?",
-              desc: "Call us on +34 910 882 140, 9am–7pm.",
+              desc: `Call us on ${siteConfig.contact.phone}, 9am–7pm.`,
             },
           ],
         };
@@ -200,6 +201,7 @@ export const AuthLeftPanel: React.FC<AuthLeftPanelProps> = ({
             src={AllImages.myPool}
             alt="Pure Pool Madrid luxury maintenance"
             fill
+            loading="eager"
             sizes="(max-width: 1024px) 100vw, 480px"
             className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
           />

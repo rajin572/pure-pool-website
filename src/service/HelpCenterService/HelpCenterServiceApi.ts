@@ -3,6 +3,7 @@
  * The contact form itself is wired in `SendMessageForm.tsx` directly against
  * `/conversations` (logged in) or `POST /public/leads` (logged out).
  */
+import { siteConfig } from "@/lib/site-config";
 
 export interface FAQItem {
   id: string;
@@ -29,15 +30,17 @@ export interface EmergencyInfo {
 }
 
 export const EMERGENCY_INFO: EmergencyInfo = {
-  hotline: "+34910000000",
-  hotlineDisplay: "+34 910 000 000",
-  customerService: "+34910123456",
-  customerServiceDisplay: "+34 910 123 456",
+  // One company number for every channel (client, 23 December 2026).
+  hotline: siteConfig.contact.phoneHref.replace("tel:", ""),
+  hotlineDisplay: siteConfig.contact.phone,
+  customerService: siteConfig.contact.phoneHref.replace("tel:", ""),
+  customerServiceDisplay: siteConfig.contact.phone,
   customerServiceHours: "Mon-Fri: 8:00 - 19:00 · Sat: 9:00 - 14:00",
-  whatsapp: "+34600123456",
-  whatsappDisplay: "+34 600 123 456",
-  email: "support@purepool.es",
-  address: "Calle de Velázquez 45, 28001 Madrid, Spain",
+  whatsapp: siteConfig.contact.phoneHref.replace("tel:", ""),
+  whatsappDisplay: siteConfig.contact.phone,
+  email: siteConfig.contact.email,
+  // Same address as the footer and the structured data (one source: site-config).
+  address: `${siteConfig.contact.address.streetAddress}, ${siteConfig.contact.address.postalCode} ${siteConfig.contact.address.addressLocality}, Spain`,
   hours: {
     weekdays: "08:00 - 19:00",
     saturday: "09:00 - 14:00",
@@ -50,7 +53,7 @@ export const MOCK_HELP_FAQS: FAQItem[] = [
     id: "faq-1",
     question: "How quickly can you attend to a pool emergency in Madrid?",
     answer:
-      "For emergency calls placed to our 24/7 hotline (+34 910 000 000), our Madrid-based duty technicians arrive within 60 to 90 minutes anywhere across the Community of Madrid, equipped with emergency pumps, leak detection gear, and water remediation kits.",
+      "For emergency calls placed to our 24/7 hotline (+34 645 26 12 72), our Madrid-based duty technicians arrive within 60 to 90 minutes anywhere across the Community of Madrid, equipped with emergency pumps, leak detection gear, and water remediation kits.",
     category: "Emergency",
   },
   {

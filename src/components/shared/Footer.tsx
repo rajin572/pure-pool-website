@@ -8,6 +8,7 @@ import {
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { AllImages } from "../../../public/images/AllImages";
 import Container from "../ui/CustomUi/Container";
+import { siteConfig } from "@/lib/site-config";
 
 const ACCOUNT_LINKS = [
     { label: "My pool specifications", href: "/my-pool-specifications" },
@@ -107,19 +108,19 @@ const Footer = () => {
                             <li className="flex items-center gap-2.5 min-w-0">
                                 <HiOutlinePhone className="size-5 shrink-0 text-sky-400" />
                                 <a
-                                    href="tel:+34910882140"
+                                    href={siteConfig.contact.phoneHref}
                                     className="hover:text-primary-color transition-colors"
                                 >
-                                    +34 910 882 140
+                                    {siteConfig.contact.phone}
                                 </a>
                             </li>
                             <li className="flex items-center gap-2.5 min-w-0">
                                 <HiOutlineMail className="size-5 shrink-0 text-sky-400" />
                                 <a
-                                    href="mailto:support@purepool.es"
+                                    href={`mailto:${siteConfig.contact.email}`}
                                     className="hover:text-primary-color transition-colors truncate"
                                 >
-                                    support@purepool.es
+                                    {siteConfig.contact.email}
                                 </a>
                             </li>
                         </ul>
@@ -129,7 +130,7 @@ const Footer = () => {
                 {/* Bottom bar */}
                 <div className="flex flex-col items-center gap-5 pt-8 border-t border-white/10 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs sm:text-sm text-primary-color/75 text-center sm:text-left">
-                        © {new Date().getFullYear()} CI Study. All rights reserved.
+                        © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
                     </p>
                     <div className="flex items-center gap-5">
                         {SOCIAL_LINKS.map(({ label, href, Icon }) => (

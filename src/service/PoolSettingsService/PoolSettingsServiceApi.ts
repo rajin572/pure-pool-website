@@ -1,4 +1,4 @@
-import { get, patch } from "@/lib/apiRequest";
+import { get, patch, put } from "@/lib/apiRequest";
 
 /** Form shape the Pool Settings page edits. `id` = poolId, `propertyId` identifies the address record. */
 export interface IPoolSettings {
@@ -32,6 +32,9 @@ export interface IPoolSettingsPool {
   accessInstructions?: string;
   photos?: string[];
   propertyId: string;
+  /** Weekly visit day (1 = Monday … 5 = Friday) and time, chosen by the customer. */
+  preferredVisitWeekDay?: number;
+  preferredVisitTime?: string;
 }
 
 export interface IPoolSettingsProperty {
@@ -87,3 +90,13 @@ export interface IPropertyUpdateResult {
 /** `PATCH /properties/:id`. */
 export const updatePropertyAddress = (propertyId: string, body: Record<string, unknown>) =>
   patch<IPropertyUpdateResult>(`/properties/${propertyId}`, body);
+
+/**
+ * `PUT /pools/:id/visit-slot`: the weekly visit day and time. With maintenance running the visits
+ * from tomorrow move to the new day and time.
+ */
+export const setVisitSlot = (poolId: string, body: { weekDay: number; startTime: string }) =>
+  put<{ weekDay: number; startTime: string; moved: { cancelled: number; created: number } | null }>(
+    `/pools/${poolId}/visit-slot`,
+    body,
+  );

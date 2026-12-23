@@ -26,6 +26,7 @@ import { errorMessage } from "@/lib/apiRequest";
 import { useSessionUser } from "@/lib/useSessionUser";
 import { useSocket } from "@/context/socket-context";
 import MessageAttachments, { messageText } from "@/components/messages/MessageAttachments";
+import { siteConfig } from "@/lib/site-config";
 
 const STORAGE_KEY = "pp_ai_conversation_id";
 
@@ -129,7 +130,7 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
     } else {
       setIsTyping(false);
       setHandoffUnavailable(true);
-      setLoadError(errorMessage(res, "No support agent is available right now. Please call +34 910 000 000."));
+      setLoadError(errorMessage(res, `No support agent is available right now. Please call ${siteConfig.contact.phone}.`));
     }
   };
 
@@ -337,9 +338,9 @@ export const ChatBotWindow: React.FC<ChatBotWindowProps> = ({ isOpen, onClose })
             ) : (
               <span>Pure Pool Smart Assistant</span>
             )}
-            <a href="tel:+34910000000" className="text-red-500 font-semibold hover:underline inline-flex items-center gap-0.5">
+            <a href={siteConfig.contact.phoneHref} className="text-red-500 font-semibold hover:underline inline-flex items-center gap-0.5">
               <AlertTriangle className="w-2.5 h-2.5" />
-              <span>Emergency: 910 000 000</span>
+              <span>Emergency: {siteConfig.contact.phone}</span>
             </a>
           </div>
         </div>

@@ -34,6 +34,11 @@ export const QuoteBreakdownCard: React.FC<QuoteBreakdownCardProps> = ({ quote })
                 <div className="flex flex-col">
                   <span className="text-zinc-900 text-sm sm:text-base font-medium leading-6">{item.description}</span>
                   {item.details && <span className="text-zinc-500 text-xs leading-normal mt-0.5">{item.details}</span>}
+                  {!!item.discount && (
+                    <span className="text-emerald-600 text-xs leading-normal mt-0.5">
+                      {item.discountPercent}% discount (−€{item.discount.toFixed(2)})
+                    </span>
+                  )}
                 </div>
                 <span className="text-zinc-900 text-sm sm:text-base font-semibold leading-6 shrink-0">€{item.total.toFixed(2)}</span>
               </div>

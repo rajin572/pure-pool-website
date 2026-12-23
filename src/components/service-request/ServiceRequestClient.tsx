@@ -13,6 +13,7 @@ import { getServiceRequests, ServiceRequestRecord } from "@/service/ServiceReque
 import { Plus, PhoneCall, AlertTriangle, Filter } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/gsap-util";
 import ServiceRequestHero from "./ServiceRequestHero";
+import { siteConfig } from "@/lib/site-config";
 
 type TFilter = "all" | "open" | "scheduled" | "resolved";
 
@@ -105,11 +106,11 @@ export const ServiceRequestClient: React.FC = () => {
               </div>
 
               <a
-                href="tel:+34910882140"
+                href={siteConfig.contact.phoneHref}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-red-600 hover:text-red-700 hover:bg-red-50 text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 <PhoneCall className="w-4 h-4" />
-                Call Hotline: +34 910 882 140
+                Call Hotline: {siteConfig.contact.phone}
               </a>
             </div>
 

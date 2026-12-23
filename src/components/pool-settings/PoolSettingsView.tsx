@@ -21,12 +21,14 @@ import SpecificationsCard from "./SpecificationsCard";
 import EquipmentCard from "./EquipmentCard";
 import PhotosCard from "./PhotosCard";
 import NeedAHandCard from "./NeedAHandCard";
+import VisitDayCard from "./VisitDayCard";
 import SaveBar from "./SaveBar";
 
 export const PoolSettingsView: React.FC = () => {
   const [pools, setPools] = useState<IPoolSummary[] | null>(null);
   const [activePoolId, setActivePoolId] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
+  const [slot, setSlot] = useState<{ weekDay?: number; startTime?: string }>({});
 
   const form = useForm<IPoolSettings>({ mode: "onChange" });
   const photos = useWatch({ control: form.control, name: "photos" }) || [];
@@ -52,6 +54,7 @@ export const PoolSettingsView: React.FC = () => {
       setIsLoading(false);
       if (res.success) {
         form.reset(toFormValues(res.data.pool, res.data.property));
+        setSlot({ weekDay: res.data.pool.preferredVisitWeekDay, startTime: res.data.pool.preferredVisitTime });
       } else {
         toast.error(errorMessage(res, "Could not load pool settings."));
       }
@@ -151,6 +154,12 @@ export const PoolSettingsView: React.FC = () => {
                 photos={photos}
                 poolId={activePoolId}
                 onPhotosChange={(photos) => form.setValue("photos", photos, { shouldDirty: true })}
+              />
+              <VisitDayCard
+                key={`${activePoolId}-${slot.weekDay}-${slot.startTime}`}
+                poolId={activePoolId}
+                weekDay={slot.weekDay}
+                startTime={slot.startTime}
               />
               <NeedAHandCard />
             </div>
