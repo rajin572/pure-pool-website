@@ -29,7 +29,7 @@ const Row: React.FC<{ contract: ContractRecord; right: React.ReactNode }> = ({ c
     <div className="min-w-0">
       <div className="text-zinc-900 font-semibold text-base truncate">{contract.number || contract._id}</div>
       <div className="text-zinc-500 text-sm mt-0.5">
-        {planName(contract)} · €{contract.lockedPrice.toLocaleString()}/year · {formatDate(contract.startsAt)} – {formatDate(contract.endsAt)}
+        {planName(contract)} · €{contract.lockedPrice.toLocaleString()}/year{contract.paymentPlan === "INSTALMENTS" && contract.instalments?.length ? ` (${contract.instalments.length} payments)` : ""} · {formatDate(contract.startsAt)} – {formatDate(contract.endsAt)}
       </div>
     </div>
     <div className="shrink-0 text-right">{right}</div>

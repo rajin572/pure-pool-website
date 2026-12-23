@@ -9,7 +9,7 @@ import InvoicesHeader from "./InvoicesHeader";
 import InvoicesToolbar, { InvoiceStatusFilter } from "./InvoicesToolbar";
 import InvoicesTable from "./InvoicesTable";
 import InvoiceViewModal from "./InvoiceViewModal";
-import { getInvoiceDetail, getInvoices, InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
+import { getInvoiceDetail, getInvoices, invoicePurposeLabel, InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
 import { prefersReducedMotion } from "@/lib/gsap-util";
 import { useSocket } from "@/context/socket-context";
 import { toast } from "sonner";
@@ -65,6 +65,26 @@ export const InvoicesClient: React.FC = () => {
     window.history.replaceState(null, "", window.location.pathname);
   }, []);
 
+  // opened from a link (e.g. "View & pay" on a contract's payment plan): /invoices?invoice=<id>
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("invoice");
+    if (!id) return;
+    let cancelled = false;
+    getInvoiceDetail(id).then((res) => {
+      if (cancelled) return;
+      window.history.replaceState(null, "", window.location.pathname);
+      if (res.success) {
+        setSelectedInvoice(res.data);
+        setIsViewModalOpen(true);
+      } else {
+        toast.error(res.error.message);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // keep the open invoice window current (the list may no longer contain it, e.g. on the Outstanding tab)
   useEffect(() => {
     if (!reloadKey || !selectedId) return;
@@ -106,7 +126,7 @@ export const InvoicesClient: React.FC = () => {
   const filteredInvoices = (invoices || []).filter((inv) => {
     if (!searchTerm.trim()) return true;
     const query = searchTerm.toLowerCase();
-    return inv.number.toLowerCase().includes(query) || inv.whatFor.toLowerCase().includes(query);
+    return inv.number.toLowerCase().includes(query) || invoicePurposeLabel(inv).toLowerCase().includes(query);
   });
 
   const handleViewClick = (invoice: InvoiceRecord) => {

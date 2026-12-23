@@ -29,7 +29,11 @@ export const QuoteStatusBanner: React.FC<QuoteStatusBannerProps> = ({ quote }) =
           </h3>
           <p className="text-green-700 text-sm sm:text-base font-medium leading-relaxed">
             {quote.kind === "INSTALLATION"
-              ? quote.invoiceId
+              ? quote.invoice?.status === "PAID"
+                ? quote.paymentPlan === "INSTALMENTS"
+                  ? "Your first payment is received and your plan is active. Your installation and visits are booked; the next payments are in Invoices."
+                  : "Your plan is paid and active. Your installation and visits are booked."
+                : quote.invoiceId
                 ? "Your contract is signed. Pay your invoice to confirm the plan and book the installation."
                 : "Next, sign your contract to confirm your maintenance plan. Use the Sign your contract button. After you sign, you pay the invoice and we book the installation."
               : quote.signatureRequired && quote.repairBillingStatus === "AWAITING_SIGNATURE"

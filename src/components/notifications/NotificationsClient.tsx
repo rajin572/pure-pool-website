@@ -2,6 +2,7 @@
 
 import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { CheckCheck, Loader2 } from "lucide-react";
 import Container from "@/components/ui/CustomUi/Container";
@@ -11,12 +12,14 @@ import {
   listNotifications,
   markAllNotificationsRead,
   markNotificationRead,
+  notificationHref,
   type INotification,
 } from "@/service/NotificationService/NotificationServiceApi";
 
 const PAGE_SIZE = 20;
 
 export const NotificationsClient: React.FC = () => {
+  const router = useRouter();
   const [items, setItems] = useState<INotification[] | null>(null);
   const [total, setTotal] = useState(0);
   const [unread, setUnread] = useState(0);
@@ -68,6 +71,12 @@ export const NotificationsClient: React.FC = () => {
       setUnread((c) => c + 1);
       toast.error(errorMessage(res, "We couldn't mark it as read."));
     }
+  };
+
+  const handleOpen = (n: INotification) => {
+    handleRead(n);
+    const href = notificationHref(n);
+    if (href) router.push(href);
   };
 
   const handleReadAll = async () => {
@@ -125,7 +134,7 @@ export const NotificationsClient: React.FC = () => {
                     <li key={n._id} className="border-b border-gray-100 last:border-0">
                       <button
                         type="button"
-                        onClick={() => handleRead(n)}
+                        onClick={() => handleOpen(n)}
                         className={`w-full text-left px-5 py-4 flex gap-3 hover:bg-gray-50 transition-colors cursor-pointer ${n.readAt ? "" : "bg-sky-50/50"}`}
                       >
                         <span aria-hidden className={`mt-2 size-2 rounded-full shrink-0 ${n.readAt ? "bg-transparent" : "bg-sky-500"}`} />

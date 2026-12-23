@@ -9,6 +9,7 @@ import Container from "@/components/ui/CustomUi/Container";
 import ServiceHistoryTable, { ServiceHistoryRow } from "./ServiceHistoryTable";
 import ServiceVisitModal from "@/components/mypool/ServiceVisitModal";
 import ServiceHistoryHero from "./ServiceHistoryHero";
+import UpcomingVisits from "@/components/mypool/UpcomingVisits";
 import { getMyPools, getPoolDetails, type IPoolSummary } from "@/service/MyPoolService/MyPoolServiceApi";
 import { prefersReducedMotion } from "@/lib/gsap-util";
 
@@ -140,6 +141,8 @@ export const ServiceHistoryClient: React.FC = () => {
                 />
               </div>
             </div>
+
+            {selectedPoolId && <UpcomingVisits poolId={selectedPoolId} />}
 
             <div className="w-full">
               {isLoadingVisits ? (

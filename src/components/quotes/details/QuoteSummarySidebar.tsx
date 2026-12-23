@@ -8,6 +8,7 @@ import { downloadPdf } from "@/lib/apiFiles";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import QuoteTermsModal from "./QuoteTermsModal";
+import PaymentPlanSummary from "@/components/billing/PaymentPlanSummary";
 
 interface QuoteSummarySidebarProps {
   quote: QuoteRecord;
@@ -107,6 +108,10 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
           </div>
         </div>
 
+        {quote.paymentPlan === "INSTALMENTS" && !!quote.instalments?.length && (
+          <PaymentPlanSummary instalments={quote.instalments} money={(n) => `€${n.toFixed(2)}`} />
+        )}
+
         <div className="w-full h-px bg-gray-200" />
 
         {quote.validUntil && quote.status !== "CANCELLED" && (
@@ -188,7 +193,9 @@ export const QuoteSummarySidebar: React.FC<QuoteSummarySidebarProps> = ({ quote,
               className="w-full py-4 bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-[0.99] text-white text-base font-bold rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
             >
               <FileText className="w-5 h-5 text-white" />
-              <span>{quote.kind === "INSTALLATION" ? "View and pay invoice" : "View invoice"}</span>
+              <span>
+                {quote.kind === "INSTALLATION" && quote.invoice?.status !== "PAID" ? "View and pay invoice" : "View invoice"}
+              </span>
             </Link>
           )}
 

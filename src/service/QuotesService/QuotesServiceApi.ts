@@ -1,4 +1,5 @@
 import { get, post } from "@/lib/apiRequest";
+import type { IInstalment, TPaymentPlan } from "@/service/BillingService/BillingServiceApi";
 
 export type TQuoteKind = "INSTALLATION" | "REPAIR" | "EXTRA" | "OTHER";
 export type TQuoteCustomerStatus = "PREPARING" | "PENDING" | "ACCEPTED" | "PAST";
@@ -43,6 +44,8 @@ export interface QuoteRecord {
   taxRate?: number;
   taxAmount?: number;
   total?: number;
+  paymentPlan?: TPaymentPlan;
+  instalments?: IInstalment[];
   currency: string;
   validUntil?: string;
   sentAt?: string;
@@ -59,6 +62,8 @@ export interface QuoteRecord {
   repairBillingStatus: string;
   contractId?: string;
   invoiceId?: string;
+  // The quote's invoice (detail endpoint): whether it is paid.
+  invoice?: { _id: string; number: string; status: string; total: number; dueAt?: string; paidAt?: string } | null;
   technician?: IQuoteTechnician | null;
   terms?: IQuoteTerms | null;
   daysLeft: number | null;

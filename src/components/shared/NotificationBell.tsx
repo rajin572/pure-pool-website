@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Bell, CheckCheck, Loader2 } from "lucide-react";
 import { errorMessage } from "@/lib/apiRequest";
@@ -10,6 +11,7 @@ import {
   listNotifications,
   markAllNotificationsRead,
   markNotificationRead,
+  notificationHref,
   type INotification,
 } from "@/service/NotificationService/NotificationServiceApi";
 
@@ -31,6 +33,7 @@ export const timeAgo = (iso: string) => {
 
 /** Bell with the unread badge and the list panel. `scrolled` only switches the colours. */
 const NotificationBell = ({ scrolled }: { scrolled: boolean }) => {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [items, setItems] = useState<INotification[] | null>(null);
@@ -100,6 +103,15 @@ const NotificationBell = ({ scrolled }: { scrolled: boolean }) => {
       setItems((cur) => cur?.map((x) => (x._id === n._id ? { ...x, readAt: undefined } : x)) ?? cur);
       setUnread((c) => c + 1);
       toast.error(errorMessage(res, "We couldn't mark it as read."));
+    }
+  };
+
+  const handleOpen = (n: INotification) => {
+    handleRead(n);
+    const href = notificationHref(n);
+    if (href) {
+      setOpen(false);
+      router.push(href);
     }
   };
 
@@ -177,7 +189,7 @@ const NotificationBell = ({ scrolled }: { scrolled: boolean }) => {
                   <li key={n._id}>
                     <button
                       type="button"
-                      onClick={() => handleRead(n)}
+                      onClick={() => handleOpen(n)}
                       className={`w-full text-left px-4 py-3 flex gap-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors cursor-pointer ${n.readAt ? "" : "bg-sky-50/50"}`}
                     >
                       <span

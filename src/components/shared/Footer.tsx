@@ -16,7 +16,7 @@ const ACCOUNT_LINKS = [
     { label: "Invoices & payment", href: "/invoices" },
     { label: "My contracts", href: "/contracts" },
     { label: "Contracts & renewals", href: "/contracts-renewals" },
-    { label: "Equipment manuals & warranties", href: "/equipment-manuals-warranties" },
+    { label: "Warranty & equipment manuals", href: "/equipment-manuals-warranties" },
     { label: "Documents", href: "/documents" },
     { label: "Messages", href: "/messages" },
 ] as const;

@@ -6,6 +6,7 @@ import Container from "@/components/ui/CustomUi/Container";
 import ReusableTable, { Column } from "@/components/ui/CustomUi/ReuseableTable";
 import { Eye } from "lucide-react";
 import ServiceVisitModal from "./ServiceVisitModal";
+import UpcomingVisits from "./UpcomingVisits";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap-util";
 import type { IPoolDetailsData, IPoolVisit, IVisitReportSafe } from "@/service/MyPoolService/MyPoolServiceApi";
 
@@ -113,6 +114,8 @@ export const MyPoolServiceVisitTab: React.FC<MyPoolServiceVisitTabProps> = ({
   return (
     <div ref={containerRef} className="w-full py-8 md:py-12 bg-gray-50/50">
       <Container>
+        <div className="flex flex-col gap-6">
+        <UpcomingVisits poolId={details.pool._id} />
         {rows.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-xs py-16 text-center text-sm text-gray-500">
             No completed visits yet.
@@ -122,6 +125,7 @@ export const MyPoolServiceVisitTab: React.FC<MyPoolServiceVisitTabProps> = ({
             <ReusableTable<VisitRow> columns={columns} data={rows} scroll={true} />
           </div>
         )}
+        </div>
       </Container>
 
       <ServiceVisitModal

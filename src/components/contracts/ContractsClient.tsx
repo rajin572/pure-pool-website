@@ -72,7 +72,7 @@ export const ContractsClient: React.FC = () => {
                     <div>
                       <div className="text-zinc-900 font-semibold text-base">{c.number || c._id}</div>
                       <div className="text-zinc-500 text-sm mt-0.5">
-                        {typeof c.planId === "object" && c.planId ? c.planId.name : "—"} · €{c.lockedPrice.toLocaleString()}/year
+                        {typeof c.planId === "object" && c.planId ? c.planId.name : "—"} · €{c.lockedPrice.toLocaleString()}/year{c.paymentPlan === "INSTALMENTS" && c.instalments?.length ? ` · paid in ${c.instalments.length} payments` : ""}
                       </div>
                     </div>
                     <span className={`inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold shrink-0 ${STATUS_BADGE[c.displayStatus] || STATUS_BADGE.DRAFT}`}>

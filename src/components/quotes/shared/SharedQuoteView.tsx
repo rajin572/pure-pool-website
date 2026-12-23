@@ -6,6 +6,8 @@ import Container from "@/components/ui/CustomUi/Container";
 import SpinLoader from "@/components/ui/CustomUi/SpinLoader";
 import { QuoteTermsModal } from "@/components/quotes/details/QuoteTermsModal";
 import { getBaseUrl } from "@/helpers/config/envConfig";
+import PaymentPlanSummary from "@/components/billing/PaymentPlanSummary";
+import type { IInstalment, TPaymentPlan } from "@/service/BillingService/BillingServiceApi";
 import type {
   IQuoteLineItem,
   IQuoteTerms,
@@ -31,6 +33,8 @@ interface ISharedQuote {
   taxRate: number;
   taxAmount: number;
   total: number;
+  paymentPlan?: TPaymentPlan;
+  instalments?: IInstalment[];
   currency: string;
   message?: string;
   sentAt?: string;
@@ -241,6 +245,9 @@ export const SharedQuoteView: React.FC<{ token: string }> = ({ token }) => {
                   <span className="text-blue-600">{eur(quote.total)}</span>
                 </div>
               </div>
+              {quote.paymentPlan === "INSTALMENTS" && !!quote.instalments?.length && (
+                <PaymentPlanSummary instalments={quote.instalments} money={eur} />
+              )}
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import { get, post } from "@/lib/apiRequest";
+import type { IInstalment, TPaymentPlan } from "@/service/BillingService/BillingServiceApi";
 
 export type TContractKind = "INSTALLATION" | "RENEWAL" | "OTHER";
 export type TContractStatus = "DRAFT" | "AWAITING_SIGNATURE" | "SIGNED" | "ACTIVE" | "EXPIRED" | "CANCELLED";
@@ -21,6 +22,8 @@ export interface ContractRecord {
   planId: IContractPlan | string | null;
   poolId: { _id: string; name: string } | string;
   lockedPrice: number;
+  paymentPlan?: TPaymentPlan;
+  instalments?: IInstalment[];
   currency: string;
   signerName?: string;
   signerTitle?: string;

@@ -42,3 +42,11 @@ export const getUnreadCount = () => request<{ unread: number }>("/notifications/
 export const markNotificationRead = (id: string) => patch<INotification>(`/notifications/${id}/read`, {});
 
 export const markAllNotificationsRead = () => post<{ marked: number }>("/notifications/read-all");
+
+/** Where a notification leads when opened (null = it only has to be read). */
+export const notificationHref = (n: Pick<INotification, "kind" | "resourceType" | "resourceId">): string | null => {
+  if (n.resourceId && (n.kind === "WARRANTY_CLAIM" || n.resourceType === "WarrantyClaim")) {
+    return `/equipment-manuals-warranties/claims/${n.resourceId}`;
+  }
+  return null;
+};

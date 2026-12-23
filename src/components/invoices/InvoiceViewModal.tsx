@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import { Download, FileText, Clock } from "lucide-react";
 import ReusableModal from "@/components/ui/CustomUi/ReuseableModal";
-import { InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
+import { InvoiceRecord, instalmentLabel, invoicePurposeLabel } from "@/service/BillingService/BillingServiceApi";
 import { downloadPdf } from "@/lib/apiFiles";
 import InvoicePayment, { CARD_PAYMENTS_ENABLED } from "./InvoicePayment";
 
@@ -60,7 +60,8 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({ open, onOpen
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-zinc-900 text-base">{invoice.whatFor.replace("_", " ")}</h3>
+              <h3 className="font-bold text-zinc-900 text-base">{invoicePurposeLabel(invoice)}</h3>
+              {instalmentLabel(invoice) && <p className="text-xs sm:text-sm font-semibold text-sky-700">{instalmentLabel(invoice)}</p>}
               <p className="text-xs sm:text-sm text-zinc-500">Issued: {invoice.issuedAt ? new Date(invoice.issuedAt).toLocaleDateString() : "—"}</p>
             </div>
           </div>

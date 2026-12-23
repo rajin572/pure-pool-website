@@ -260,7 +260,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
         >
           <ShieldCheck className="size-4.5 text-slate-600 group-hover:text-slate-900 transition-colors" />
           <span className="text-[14px] sm:text-[15px] font-medium text-slate-800 group-hover:text-slate-950">
-            Equipment &amp; Warranties
+            Warranty &amp; Equipment
           </span>
         </Link>
 

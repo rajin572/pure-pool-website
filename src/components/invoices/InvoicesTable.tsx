@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Download, Eye } from "lucide-react";
 import { toast } from "sonner";
 import ReusableTable, { Column } from "@/components/ui/CustomUi/ReuseableTable";
-import { InvoiceRecord } from "@/service/BillingService/BillingServiceApi";
+import { InvoiceRecord, instalmentLabel, invoicePurposeLabel } from "@/service/BillingService/BillingServiceApi";
 import { downloadPdf } from "@/lib/apiFiles";
 
 interface InvoicesTableProps {
@@ -63,7 +63,12 @@ export const InvoicesTable: React.FC<InvoicesTableProps> = ({ data, onViewClick,
       accessorKey: "whatFor",
       headerClassName: "text-xs font-bold text-zinc-500 uppercase tracking-wider py-4 px-6",
       cellClassName: "text-sm text-zinc-700 font-medium py-4 px-6",
-      render: (val: string, record) => <span className="text-zinc-700 font-medium">{val.replace("_", " ")} · {poolName(record.poolId)}</span>,
+      render: (_: string, record) => (
+        <span className="text-zinc-700 font-medium">
+          {invoicePurposeLabel(record)}
+          {instalmentLabel(record) ? ` · ${instalmentLabel(record)}` : ""} · {poolName(record.poolId)}
+        </span>
+      ),
     },
     {
       header: "AMOUNT",

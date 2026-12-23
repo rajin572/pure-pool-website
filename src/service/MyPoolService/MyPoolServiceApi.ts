@@ -1,4 +1,5 @@
 import { get } from "@/lib/apiRequest";
+import type { IApiResult } from "@/types";
 
 export interface IPoolProperty {
   _id: string;
@@ -133,3 +134,37 @@ export const getPoolDetails = (poolId: string) => get<IPoolDetailsData>(`/pools/
 export const getPoolWater = (poolId: string) => get<IPoolWaterData>(`/pools/${poolId}/water`);
 export const getPoolEquipment = (poolId: string) =>
   get<IEquipmentItem[]>(`/pools/${poolId}/equipment`, { limit: 100 });
+
+export interface IUpcomingVisit {
+  _id: string;
+  scheduledAt: string;
+  status: "SCHEDULED" | "ASSIGNED" | "EN_ROUTE" | "IN_PROGRESS";
+  type?: "INSTALLATION" | "MAINTENANCE" | "REPAIR" | "EXTRA" | "EMERGENCY" | "INSPECTION";
+  category?: string;
+  technicianId?: { _id: string; name: string; avatarUrl?: string } | null;
+}
+
+const localDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/**
+ * Every visit still to come on a pool, oldest first (`GET /visits`, 100 per page). A plan books its
+ * whole 12-month term at once (about 54 visits), so the pages are read until the total is reached.
+ */
+export const getUpcomingVisits = async (poolId: string): Promise<IApiResult<IUpcomingVisit[]>> => {
+  const all: IUpcomingVisit[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const res = await get<IUpcomingVisit[]>("/visits", {
+      poolId,
+      status: "SCHEDULED,ASSIGNED,EN_ROUTE,IN_PROGRESS",
+      from: localDay(new Date()),
+      sort: "asc",
+      page,
+      limit: 100,
+    });
+    if (!res.success) return res;
+    all.push(...res.data);
+    if (all.length >= (res.meta?.total ?? all.length) || res.data.length === 0) break;
+  }
+  return { success: true, data: all };
+};

@@ -8,6 +8,7 @@ import { Check, Download } from "lucide-react";
 import Container from "@/components/ui/CustomUi/Container";
 import { getContractDetail, signContract, type ContractRecord } from "@/service/ContractsService/ContractsServiceApi";
 import { downloadPdf } from "@/lib/apiFiles";
+import ContractPaymentPlan from "./ContractPaymentPlan";
 
 interface Props {
   contractId: string;
@@ -84,7 +85,7 @@ export const ContractSignView: React.FC<Props> = ({ contractId }) => {
             <div>
               <h1 className="text-zinc-900 text-2xl sm:text-3xl font-bold tracking-tight">Contract {contract.number || contract._id}</h1>
               <p className="text-zinc-600 text-sm sm:text-base font-medium mt-1">
-                {plan?.name || "—"} plan · €{contract.lockedPrice.toLocaleString()}/year
+                {plan?.name || "—"} plan · €{contract.lockedPrice.toLocaleString()}/year{contract.paymentPlan === "INSTALMENTS" && contract.instalments?.length ? ` · paid in ${contract.instalments.length} payments` : ""}
               </p>
             </div>
 
@@ -128,6 +129,8 @@ export const ContractSignView: React.FC<Props> = ({ contractId }) => {
                 {downloading ? "Preparing PDF…" : "Download contract PDF"}
               </button>
             </div>
+
+            <ContractPaymentPlan contract={contract} />
 
             {canSign ? (
               <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col gap-4 shadow-2xs">
